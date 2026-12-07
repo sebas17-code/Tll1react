@@ -80,7 +80,11 @@ export const Rickandmorty = () => {
   return (
     <main
       data-bs-theme="dark"
-      className="bg-black fg-white min-vh-100 py-4"
+      className="min-vh-100 py-4"
+      style={{
+        backgroundColor: '#111827',
+        color: '#FFFFFF'
+      }}
     >
 
       <div className="container-fluid px-3 px-lg-5">
@@ -88,18 +92,33 @@ export const Rickandmorty = () => {
         {/* ENCABEZADO */}
         <header className="text-center mb-5">
 
-          <span className="badge bg-danger fg-contrast-danger rounded-0 px-3 py-2">
+          <span
+            className="badge rounded-0 px-3 py-2"
+            style={{
+              backgroundColor: '#2563EB',
+              color: '#FFFFFF'
+            }}
+          >
           </span>
 
-          <h1 className="display-2 fw-bolder text-uppercase fg-info mt-3">
+          <h1
+            className="display-2 fw-bolder text-uppercase mt-3"
+            style={{ color: '#38BDF8' }}
+          >
             RICK & MORTY
           </h1>
 
-          <p className="font-monospace fg-warning text-uppercase">
+          <p
+            className="font-monospace text-uppercase"
+            style={{ color: '#FACC15' }}
+          >
             Explore the multiverse
           </p>
 
-          <hr className="border border-info opacity-75" />
+          <hr
+            className="border opacity-75"
+            style={{ borderColor: '#2563EB' }}
+          />
 
         </header>
 
@@ -108,13 +127,20 @@ export const Rickandmorty = () => {
 
           <div className="col-12 sm:col-9 lg:col-6">
 
-            <div className="card bg-1 border border-info border-2 rounded-0 shadow-lg">
+            <div
+              className="card border border-2 rounded-0 shadow-lg"
+              style={{
+                backgroundColor: '#1F2937',
+                borderColor: '#2563EB'
+              }}
+            >
 
               <div className="card-body p-3">
 
                 <label
                   htmlFor="search"
-                  className="form-label fw-bolder fg-info text-uppercase"
+                  className="form-label fw-bolder text-uppercase"
+                  style={{ color: '#38BDF8' }}
                 >
                   Buscar personaje
                 </label>
@@ -122,12 +148,17 @@ export const Rickandmorty = () => {
                 <input
                   id="search"
                   type="search"
-                  className="form-control rounded-0 border-info"
+                  className="form-control rounded-0"
                   placeholder="Escribe un nombre..."
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);
                     setPage(1);
+                  }}
+                  style={{
+                    backgroundColor: '#0B1220',
+                    color: '#FFFFFF',
+                    borderColor: '#2563EB'
                   }}
                 />
 
@@ -140,7 +171,10 @@ export const Rickandmorty = () => {
         {/* RESULTADOS */}
         <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
 
-          <span className="fg-danger fw-bolder small text-uppercase">
+          <span
+            className="fw-bolder small text-uppercase"
+            style={{ color: '#38BDF8' }}
+          >
             {busy
               ? 'Buscando personajes...'
               : info
@@ -150,7 +184,13 @@ export const Rickandmorty = () => {
           </span>
 
           {info && (
-            <span className="badge bg-warning fg-contrast-warning rounded-0 p-2">
+            <span
+              className="badge rounded-0 p-2"
+              style={{
+                backgroundColor: '#FACC15',
+                color: '#111827'
+              }}
+            >
               PÁGINA {page} / {info.pages}
             </span>
           )}
@@ -162,7 +202,8 @@ export const Rickandmorty = () => {
           <div className="text-center py-5">
 
             <div
-              className="spinner-border fg-info"
+              className="spinner-border"
+              style={{ color: '#38BDF8' }}
               role="status"
             >
               <span className="visually-hidden">
@@ -170,7 +211,10 @@ export const Rickandmorty = () => {
               </span>
             </div>
 
-            <p className="fg-info mt-3 fw-bolder">
+            <p
+              className="mt-3 fw-bolder"
+              style={{ color: '#38BDF8' }}
+            >
               EXPLORANDO EL MULTIVERSO...
             </p>
 
@@ -179,7 +223,14 @@ export const Rickandmorty = () => {
 
         {/* ERROR */}
         {!busy && error && (
-          <div className="alert alert-danger rounded-0 text-center">
+          <div
+            className="alert rounded-0 text-center"
+            style={{
+              backgroundColor: '#1F2937',
+              color: '#FFFFFF',
+              border: '1px solid #DC2626'
+            }}
+          >
             <h4 className="fw-bolder text-uppercase">
               Dimensión no encontrada
             </h4>
@@ -208,7 +259,13 @@ export const Rickandmorty = () => {
                   key={character.id}
                 >
 
-                  <article className="card bg-1 border border-danger border-2 rounded-0 shadow-lg h-100 overflow-hidden">
+                  <article
+                    className="card border border-2 rounded-0 shadow-lg h-100 overflow-hidden"
+                    style={{
+                      backgroundColor: '#1F2937',
+                      borderColor: '#2563EB'
+                    }}
+                  >
 
                     <div className="row g-0 h-100">
 
@@ -229,24 +286,38 @@ export const Rickandmorty = () => {
 
                         <div className="card-body p-3">
 
-                          <h5 className="card-title fw-bolder text-uppercase fg-info">
+                          <h5
+                            className="card-title fw-bolder text-uppercase"
+                            style={{ color: '#38BDF8' }}
+                          >
                             {character.name}
                           </h5>
 
-                          <span className={`badge rounded-0 ${
-                            character.status === 'Alive'
-                              ? 'bg-success'
-                              : character.status === 'Dead'
-                                ? 'bg-danger'
-                                : 'bg-warning'
-                          }`}>
+                          <span
+                            className="badge rounded-0"
+                            style={{
+                              backgroundColor:
+                                character.status === 'Alive'
+                                  ? '#198754'
+                                  : character.status === 'Dead'
+                                    ? '#DC2626'
+                                    : '#FACC15',
+                              color:
+                                character.status === 'unknown'
+                                  ? '#111827'
+                                  : '#FFFFFF'
+                            }}
+                          >
                             {character.status}
                           </span>
 
-                          <hr className="border border-danger opacity-75 my-3" />
+                          <hr
+                            className="opacity-75 my-3"
+                            style={{ borderColor: '#2563EB' }}
+                          />
 
                           <p className="small mb-2">
-                            <strong className="fg-warning">
+                            <strong style={{ color: '#FACC15' }}>
                               ESPECIE
                             </strong>
                             <br />
@@ -254,7 +325,7 @@ export const Rickandmorty = () => {
                           </p>
 
                           <p className="small mb-2">
-                            <strong className="fg-warning">
+                            <strong style={{ color: '#FACC15' }}>
                               TIPO
                             </strong>
                             <br />
@@ -262,7 +333,7 @@ export const Rickandmorty = () => {
                           </p>
 
                           <p className="small mb-0">
-                            <strong className="fg-warning">
+                            <strong style={{ color: '#FACC15' }}>
                               GÉNERO
                             </strong>
                             <br />
@@ -296,22 +367,39 @@ export const Rickandmorty = () => {
 
             <button
               type="button"
-              className="btn btn-outline-info rounded-0 fw-bolder text-uppercase"
+              className="btn rounded-0 fw-bolder text-uppercase"
               disabled={!info.prev}
               onClick={() => setPage((current) => current - 1)}
+              style={{
+                color: '#38BDF8',
+                border: '1px solid #2563EB',
+                backgroundColor: '#1F2937'
+              }}
             >
               ← Anterior
             </button>
 
-            <span className="badge bg-black border border-warning fg-warning rounded-0 p-3">
+            <span
+              className="badge rounded-0 p-3"
+              style={{
+                backgroundColor: '#0B1220',
+                border: '1px solid #FACC15',
+                color: '#FACC15'
+              }}
+            >
               {page} / {info.pages}
             </span>
 
             <button
               type="button"
-              className="btn btn-warning rounded-0 fw-bolder text-uppercase"
+              className="btn rounded-0 fw-bolder text-uppercase"
               disabled={!info.next}
               onClick={() => setPage((current) => current + 1)}
+              style={{
+                backgroundColor: '#FACC15',
+                color: '#111827',
+                border: '1px solid #FACC15'
+              }}
             >
               Siguiente →
             </button>

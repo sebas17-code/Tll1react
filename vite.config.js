@@ -1,46 +1,98 @@
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// Cambia 'nombre-del-repositorio' por el nombre real de tu repo en GitHub
-const REPO_BASE = '/Tll1react/' 
+// Ruta del repositorio en GitHub Pages
+const REPO_BASE = '/Tll1react/'
 
 export default defineConfig({
-  base: REPO_BASE, // Configuración para GitHub Pages
+  base: REPO_BASE,
+
   plugins: [
     react(),
+
     VitePWA({
       registerType: 'autoUpdate',
+
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg}']
-      },
-      includeAssets: ['favicon.svg', 'icons.svg'],
-      manifest: {
-        name: 'mi primera pwa',
-        short_name: 'MyApppwa',
-        description: 'la fantastica app PWA del mundo mundial',
-        scope: REPO_BASE,     // Debe coincidir con el base de GitHub Pages
-        start_url: REPO_BASE, // Debe apuntar a la ruta base de la app
-        display: 'standalone',
-        theme_color: '#000000',
-        screenshots: [
-          {
-            src: 'deadpool.jpg',
-            sizes: '640x480',
-            type: 'image/jpeg', // Corregido de image/jpg a image/jpeg
-            form_factor: 'wide'
-          }
+        // Archivos incluidos en la precarga de la PWA
+        globPatterns: [
+          '**/*.{js,css,html,ico,png,svg,jpg,jpeg,webmanifest}'
         ],
+
+        runtimeCaching: [
+          {
+            // CACHÉ DE IMÁGENES DE RICK AND MORTY
+            urlPattern:
+              /^https:\/\/rickandmortyapi\.com\/api\/character\/avatar\/\d+\.jpeg$/i,
+
+            handler: 'CacheFirst',
+
+            options: {
+              cacheName: 'rickandmorty-avatars',
+
+              expiration: {
+                maxEntries: 500,
+                maxAgeSeconds: 60 * 60 * 24 * 30
+              },
+
+              cacheableResponse: {
+                statuses: [0, 200]
+              }
+            }
+          },
+
+          {
+            // CACHÉ DE RESPUESTAS JSON DE LA API
+            urlPattern:
+              /^https:\/\/rickandmortyapi\.com\/api\/character\/(?:\?.*)?$/i,
+
+            handler: 'CacheFirst',
+
+            options: {
+              cacheName: 'rickandmorty-character-pages',
+
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24
+              },
+
+              cacheableResponse: {
+                statuses: [200]
+              }
+            }
+          }
+        ]
+      },
+
+      // CONFIGURACIÓN DEL MANIFIESTO PWA
+      manifest: {
+        id: REPO_BASE,
+        name: 'Taller 1 - React',
+        short_name: 'T1 React',
+        description: 'Aplicación web desarrollada con React.',
+
+        start_url: REPO_BASE,
+        scope: REPO_BASE,
+
+        display: 'standalone',
+        background_color: '#111827',
+        theme_color: '#111827',
+        lang: 'es',
+
         icons: [
           {
-            src: 'images2.jpg',
+            src: 'images2.png',
             sizes: '192x192',
-            type: 'image/jpeg'
+            type: 'image/png',
+            purpose: 'any'
           },
           {
-            src: 'images.jpg',
+            src: 'images.png',
             sizes: '512x512',
-            type: 'image/jpeg'
+            type: 'image/png',
+            purpose: 'any'
           }
         ]
       }

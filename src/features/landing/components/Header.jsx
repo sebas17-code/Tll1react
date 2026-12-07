@@ -2,27 +2,53 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 
+// Cerrar el menú móvil después de navegar
+const closeNavbarDrawer = () => {
+  const drawer = document.getElementById("navbarDrawer");
+
+  if (drawer instanceof HTMLDialogElement && drawer.open) {
+    drawer.close();
+  }
+};
+
 export const Header = () => {
+  const navLinkClass = ({ isActive }) =>
+    `nav-link text-uppercase fw-semibold px-3 py-2 rounded-2 ${
+      isActive ? "active fg-warning" : "fg-white"
+    }`;
+
+  const navLinkStyle = ({ isActive }) => ({
+    color: isActive ? "#FACC15" : "#FFFFFF",
+    borderBottom: isActive
+      ? "2px solid #FACC15"
+      : "2px solid transparent",
+  });
+
   return (
     <header className="sticky-top">
       <nav
-        className="navbar md:navbar-expand bg-1 fg-2 border-bottom border-secondary shadow-sm"
+        className="navbar md:navbar-expand border-bottom border-secondary shadow-sm"
         data-bs-theme="dark"
+        style={{
+          backgroundColor: "#111827",
+          color: "#FFFFFF",
+        }}
       >
         <div className="container-fluid px-3 px-md-4">
 
-          {/* Marca de la tienda */}
+          {/* Marca */}
           <NavLink
             className="navbar-brand fw-bolder text-uppercase d-flex align-items-center gap-2"
             to="/"
+            onClick={closeNavbarDrawer}
           >
-            <span className="text-white">RETROKITS</span>
-            <span className="text-warning">FC</span>
+            <span className="fg-white">RETROKITS</span>
+            <span style={{ color: "#FACC15" }}>FC</span>
           </NavLink>
 
-          {/* Botón para abrir el menú móvil */}
+          {/* Botón del menú móvil */}
           <button
-            className="btn-icon navbar-toggler rounded-0 border border-secondary"
+            className="btn-icon navbar-toggler rounded-2 border border-secondary"
             type="button"
             data-bs-toggle="drawer"
             data-bs-target="#navbarDrawer"
@@ -38,41 +64,47 @@ export const Header = () => {
 
           {/* Menú lateral */}
           <dialog
-            className="drawer drawer-end bg-1 fg-2"
+            className="drawer drawer-end"
             tabIndex="-1"
             id="navbarDrawer"
             aria-labelledby="navbarDrawerLabel"
+            data-bs-theme="dark"
+            style={{
+              backgroundColor: "#111827",
+              color: "#FFFFFF",
+            }}
           >
-            <div className="drawer-header border-bottom border-secondary">
+            {/* Encabezado del menú */}
+            <div className="drawer-header border-bottom border-secondary p-3">
+
               <h5
-                className="drawer-title fw-bold text-uppercase"
+                className="drawer-title fw-bold text-uppercase mb-0"
                 id="navbarDrawerLabel"
               >
-                RETROKITS FC
+                RETROKITS <span style={{ color: "#FACC15" }}>FC</span>
               </h5>
 
               <button
                 type="button"
                 className="btn-close"
                 data-bs-dismiss="drawer"
-                aria-label="Cerrar"
+                aria-label="Cerrar menú"
               ></button>
+
             </div>
 
-            <div className="drawer-body mb-2 md:mb-0">
+            <div className="drawer-body p-3 mb-2 md:mb-0">
 
               {/* Navegación principal */}
-              <ul className="nav navbar-nav me-auto gap-1">
+              <ul className="nav navbar-nav me-auto gap-2">
 
                 <li className="nav-item">
                   <NavLink
-                    className={({ isActive }) =>
-                      `nav-link text-uppercase fw-semibold ${
-                        isActive ? "active text-warning" : "text-white"
-                      }`
-                    }
                     to="/"
                     end
+                    className={navLinkClass}
+                    style={navLinkStyle}
+                    onClick={closeNavbarDrawer}
                   >
                     Inicio
                   </NavLink>
@@ -80,25 +112,32 @@ export const Header = () => {
 
                 <li className="nav-item">
                   <NavLink
-                    className={({ isActive }) =>
-                      `nav-link text-uppercase fw-semibold ${
-                        isActive ? "active text-warning" : "text-white"
-                      }`
-                    }
                     to="/login"
+                    className={navLinkClass}
+                    style={navLinkStyle}
+                    onClick={closeNavbarDrawer}
                   >
-                    Iniciar Sesión
+                    Iniciar sesión
                   </NavLink>
                 </li>
 
                 <li className="nav-item">
                   <NavLink
-                    className={({ isActive }) =>
-                      `nav-link text-uppercase fw-semibold ${
-                        isActive ? "active text-warning" : "text-white"
-                      }`
-                    }
+                    to="/register"
+                    className={navLinkClass}
+                    style={navLinkStyle}
+                    onClick={closeNavbarDrawer}
+                  >
+                    Registrarse
+                  </NavLink>
+                </li>
+
+                <li className="nav-item">
+                  <NavLink
                     to="/api"
+                    className={navLinkClass}
+                    style={navLinkStyle}
+                    onClick={closeNavbarDrawer}
                   >
                     API
                   </NavLink>
@@ -106,12 +145,10 @@ export const Header = () => {
 
                 <li className="nav-item">
                   <NavLink
-                    className={({ isActive }) =>
-                      `nav-link text-uppercase fw-semibold ${
-                        isActive ? "active text-warning" : "text-white"
-                      }`
-                    }
                     to="/props"
+                    className={navLinkClass}
+                    style={navLinkStyle}
+                    onClick={closeNavbarDrawer}
                   >
                     Props
                   </NavLink>
@@ -119,8 +156,9 @@ export const Header = () => {
 
                 {/* Categorías */}
                 <li className="nav-item">
+
                   <button
-                    className="nav-link text-uppercase fw-semibold text-white"
+                    className="nav-link text-uppercase fw-semibold fg-white"
                     type="button"
                     data-bs-toggle="menu"
                     aria-expanded="false"
@@ -129,7 +167,13 @@ export const Header = () => {
                     Categorías
                   </button>
 
-                  <div className="menu bg-1 fg-2 border border-secondary shadow-lg">
+                  <div
+                    className="menu border border-secondary shadow-lg"
+                    id="categoriesMenu"
+                    style={{
+                      backgroundColor: "#1F2937",
+                    }}
+                  >
                     <a className="menu-item" href="#">
                       Camisetas de los 90s
                     </a>
@@ -144,6 +188,7 @@ export const Header = () => {
                       Botines y accesorios retro
                     </a>
                   </div>
+
                 </li>
 
               </ul>
@@ -155,10 +200,14 @@ export const Header = () => {
                 onSubmit={(event) => event.preventDefault()}
               >
                 <input
-                  className="form-control bg-black text-white border-secondary rounded-0"
+                  className="form-control border-secondary rounded-0"
                   type="search"
                   placeholder="Buscar camisetas..."
                   aria-label="Buscar productos"
+                  style={{
+                    backgroundColor: "#0B1220",
+                    color: "#FFFFFF",
+                  }}
                 />
 
                 <button
